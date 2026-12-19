@@ -29,6 +29,7 @@ from agrivibe.core.guardrails import (
     orchestrator_guardrails,
     specialist_guardrails,
 )
+from agrivibe.core.language import Translator
 from agrivibe.core.llm import create_chat_model
 from agrivibe.core.mcp import FieldSat
 from agrivibe.core.reranker import Reranker
@@ -110,6 +111,16 @@ def build_chat_service(settings: Settings, fieldsat: FieldSat) -> ChatService:
         The service behind POST /chat.
     """
     model = create_chat_model(settings)
+    translator = Translator(model)
+
+    moderate = (
+        openai_moderation(
+            settings.openai_api_key.get_secret_value(),
+            settings.moderation_model,
+        )
+        if settings.guardrails and settings.moderation
+        else None
+    )
     # Lesson 3: the guardrails each agent needs (core/guardrails.py). GUARDRAILS=false leaves only the error counter.
     specialist_guards = specialist_guardrails(settings)
     weather_agent = build_weather_agent(
@@ -138,14 +149,23 @@ def build_chat_service(settings: Settings, fieldsat: FieldSat) -> ChatService:
         advisory_agent,
         checkpointer=InMemorySaver(),
         store=InMemoryStore(),
-        guardrails=[*orchestrator_guardrails(
-            settings,
-            openai_moderation(settings.openai_api_key.get_secret_value(), settings.moderation_model)
-            if settings.moderation else None,
-        ), *prompt_tracing(settings, "agrivibe-orchestrator", fieldsat.prompt(ORCHESTRATOR_PROMPT))],
+        guardrails=[
+            *orchestrator_guardrails(settings, moderate),
+            *prompt_tracing(
+                settings,
+                "agrivibe-orchestrator",
+                fieldsat.prompt(ORCHESTRATOR_PROMPT),
+            ),
+        ],
     )
     tags = [f"guardrails:{'on' if settings.guardrails else 'off'}"]
-    return ChatService(orchestrator, observability=get_observability(), tags=tags)
+    return ChatService(
+        orchestrator,
+        observability=get_observability(),
+        tags=tags,
+        translator=translator,
+        moderate=moderate,
+    )
 
 
 def get_chat_service(request: Request) -> ChatService:

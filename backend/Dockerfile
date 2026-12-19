@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-ins
 # 2. Source second: a code change only rebuilds from here.
 COPY README.md ./
 COPY src ./src
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-editable
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-dev --no-editable --refresh-package agrivibe
 # Lambda only: boto3 lets the entrypoint read SSM parameters (ECS injects them itself).
 RUN --mount=type=cache,target=/root/.cache/uv uv pip install --python /app/.venv/bin/python boto3==1.40.0
 
