@@ -45,6 +45,11 @@ class ChatResponse(BaseModel):
         default="en",
         description="Detected language of the farmer's message."
     )
+    # Indicates whether the farmer needs to provide more information.
+    status: Literal["answered", "needs_clarification"] = Field(
+        default="answered",
+        description="Whether the response is an answer or a clarification question.",
+    )
     tools_called: list[str] = Field(
         description="Every tool the orchestrator called for this message, in order. The specialists are the ask_* tools."
     )

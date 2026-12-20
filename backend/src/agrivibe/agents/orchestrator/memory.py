@@ -9,11 +9,12 @@
 """
 
 from dataclasses import dataclass
-from typing import Annotated, Any, NotRequired, TypedDict
+from typing import Annotated, Any, NotRequired, TypedDict, Literal
 
 from langchain.agents import AgentState
 from langchain.agents.middleware import ModelRequest, dynamic_prompt
 
+from agrivibe.agents.orchestrator.clarification import QuestionType
 
 @dataclass
 class FarmerContext:
@@ -30,6 +31,14 @@ class Requirements(TypedDict):
     problem: str
     timeframe: str
 
+class ClarificationState(TypedDict):
+    """Tracks information collected during an incomplete request."""
+
+    original_question: str
+    question_type: QuestionType
+    field_id: str | None
+    problem: str | None
+    questions_asked: int
 
 class Finding(TypedDict):
     """One specialist's report: a summary to read, and the data it is based on."""
@@ -52,11 +61,20 @@ def merge_findings(current: dict[str, Finding], update: dict[str, Finding]) -> d
 
 
 class AgriVibeState(AgentState):
-    """The orchestrator's state: its messages, plus the shared workflow state."""
+    """The orchestrator's conversation and shared workflow state."""
 
     requirements: NotRequired[Requirements]
+
     findings: Annotated[dict[str, Finding], merge_findings]
 
+    # Stores an incomplete request across conversation turns.
+    clarification: NotRequired[ClarificationState | None]
+
+    # Indicates whether the current response is an answer
+    # or a request for additional information.
+    status: NotRequired[
+        Literal["answered", "needs_clarification"]
+    ]
 
 @dynamic_prompt
 def remember_the_farm(request: ModelRequest[FarmerContext]) -> str:

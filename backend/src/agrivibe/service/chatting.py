@@ -329,6 +329,7 @@ class ChatService:
                     }
                 ],
                 "findings": {},
+                "status": "answered",
             },
             run_config(
                 "chat",
@@ -418,4 +419,6 @@ class ChatService:
             guardrails=sorted(
                 {name for name, _ in events}
             ),
+
+            status=result.get("status", "answered"),
         )
