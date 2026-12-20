@@ -19,6 +19,7 @@ from agrivibe.agents.farm_context.prompts import SYSTEM_PROMPT as FARM_PROMPT
 from agrivibe.agents.fieldoracle import build_fieldoracle_agent
 from agrivibe.agents.fieldoracle.prompts import SYSTEM_PROMPT as KNOWLEDGE_PROMPT
 from agrivibe.agents.orchestrator import build_orchestrator
+from agrivibe.agents.orchestrator.clarification import QuestionAnalyser
 from agrivibe.agents.orchestrator.prompts import SYSTEM_PROMPT as ORCHESTRATOR_PROMPT
 from agrivibe.agents.weather import build_weather_agent
 from agrivibe.agents.weather.prompts import SYSTEM_PROMPT as WEATHER_PROMPT
@@ -38,7 +39,7 @@ from agrivibe.db.vectorstore import create_vector_store
 from agrivibe.service.answering import AnswerService
 from agrivibe.service.chatting import ChatService
 from agrivibe.service.knowledge import KnowledgeService
-from agrivibe.agents.orchestrator.clarification import QuestionAnalyser
+
 
 @lru_cache
 def get_settings() -> Settings:

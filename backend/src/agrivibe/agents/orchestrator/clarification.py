@@ -3,11 +3,10 @@
 import json
 from typing import Literal
 
-from pydantic import BaseModel, Field
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-
+from pydantic import BaseModel, Field
 
 # The three question types supported by AgriVibe.
 QuestionType = Literal["knowledge", "field_state", "decision"]
@@ -176,6 +175,6 @@ class QuestionAnalyser:
 
         # Reject unexpected or missing structured output.
         if not isinstance(result, QuestionAnalysis):
-            raise ValueError("Invalid question analysis result")
+            raise TypeError("Invalid question analysis result")
 
         return result

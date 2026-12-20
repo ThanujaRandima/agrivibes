@@ -38,7 +38,7 @@ async def load_registered_fields(
 
     # Check that the MCP response has the expected structure.
     if not isinstance(result, list):
-        raise ValueError("Unexpected FieldSat response format")
+        raise TypeError("Unexpected FieldSat response format")
 
     # Find the text block containing the JSON response.
     for block in result:

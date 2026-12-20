@@ -6,22 +6,19 @@ from langchain.agents.middleware import AgentMiddleware, hook_config
 from langchain_core.messages import AIMessage, HumanMessage
 
 from agrivibe.agents.orchestrator.clarification import (
+    CLARIFICATION_QUESTIONS,
+    MAX_CLARIFICATIONS,
     QuestionAnalyser,
     missing_requirements,
-    MAX_CLARIFICATIONS,
-    CLARIFICATION_QUESTIONS,
 )
-
 from agrivibe.agents.orchestrator.field_resolver import (
     load_registered_fields,
     resolve_field,
 )
-
 from agrivibe.agents.orchestrator.memory import (
     AgriVibeState,
     ClarificationState,
 )
-
 from agrivibe.core.guardrails import record, redact_phones
 from agrivibe.core.mcp import FieldSat
 
@@ -105,7 +102,7 @@ class ClarificationMiddleware(AgentMiddleware):
                 if field is not None:
                     field_id = field.id
 
-        except Exception:
+        except Exception:  # noqa: BLE001 - fail closed if analysis or field validation fails
 
             # Do not continue if analysis or validation fails.
             record(

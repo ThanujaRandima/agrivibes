@@ -9,12 +9,13 @@
 """
 
 from dataclasses import dataclass
-from typing import Annotated, Any, NotRequired, TypedDict, Literal
+from typing import Annotated, Any, Literal, NotRequired, TypedDict
 
 from langchain.agents import AgentState
 from langchain.agents.middleware import ModelRequest, dynamic_prompt
 
 from agrivibe.agents.orchestrator.clarification import QuestionType
+
 
 @dataclass
 class FarmerContext:
