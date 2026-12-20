@@ -38,7 +38,7 @@ from agrivibe.db.vectorstore import create_vector_store
 from agrivibe.service.answering import AnswerService
 from agrivibe.service.chatting import ChatService
 from agrivibe.service.knowledge import KnowledgeService
-
+from agrivibe.agents.orchestrator.clarification import QuestionAnalyser
 
 @lru_cache
 def get_settings() -> Settings:
@@ -111,6 +111,8 @@ def build_chat_service(settings: Settings, fieldsat: FieldSat) -> ChatService:
         The service behind POST /chat.
     """
     model = create_chat_model(settings)
+    # Create the Case 5 question analyser.
+    analyser = QuestionAnalyser(model)
     translator = Translator(model)
 
     moderate = (
@@ -157,6 +159,7 @@ def build_chat_service(settings: Settings, fieldsat: FieldSat) -> ChatService:
                 fieldsat.prompt(ORCHESTRATOR_PROMPT),
             ),
         ],
+        analyser=analyser,
     )
     tags = [f"guardrails:{'on' if settings.guardrails else 'off'}"]
     return ChatService(
