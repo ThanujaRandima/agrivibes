@@ -6,7 +6,6 @@ from agrivibe.core.language import (
     validate_translation,
 )
 
-
 # Language detection tests
 
 @pytest.mark.parametrize(

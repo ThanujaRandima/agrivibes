@@ -1,7 +1,6 @@
 """Integration tests for the Case 5 clarification workflow."""
 
 import pytest
-
 from langchain.agents import create_agent
 from langchain_core.messages import AIMessage
 from langgraph.checkpoint.memory import InMemorySaver
@@ -10,18 +9,14 @@ from langgraph.store.memory import InMemoryStore
 from agrivibe.agents.orchestrator.clarification import (
     QuestionAnalysis,
 )
-
 from agrivibe.agents.orchestrator.clarification_middleware import (
     ClarificationMiddleware,
 )
-
 from agrivibe.agents.orchestrator.memory import (
     AgriVibeState,
     FarmerContext,
 )
-
 from agrivibe.service.chatting import ChatService
-
 from tests.fakes import (
     ScriptedChatModel,
     load_fake_fieldsat,

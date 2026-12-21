@@ -7,7 +7,6 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from agrivibe.service.chatting import ChatService
 
-
 # ============================================================
 # TEST DOUBLES
 # ============================================================

@@ -3,18 +3,15 @@
 import pytest
 
 from agrivibe.agents.orchestrator.clarification import (
-    missing_requirements,
     MAX_CLARIFICATIONS,
+    missing_requirements,
 )
-
 from agrivibe.agents.orchestrator.field_resolver import (
     RegisteredField,
-    resolve_field,
     load_registered_fields,
+    resolve_field,
 )
-
 from tests.fakes import load_fake_fieldsat
-
 
 # Test data representing registered agricultural fields.
 FIELDS = [
