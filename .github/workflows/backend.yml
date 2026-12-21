@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ["backend/**", ".github/workflows/backend.yml"]
   push:
-    branches: [main]
+    branches: [main, feature/evaluation-and-quality-assurance]
     paths: ["backend/**", ".github/workflows/backend.yml"]
 
 permissions:
@@ -50,17 +50,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Did the agent or the evals change?
+      # Run evaluations when agent code, evaluation files,
+      # or the backend CI workflow changes.
+      - name: Did the agent, evals or workflow change?
         id: changed
         working-directory: .
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if git diff --name-only "$BASE" HEAD | grep -qE '^backend/(src|evals)/'; then
+          if git diff --name-only "$BASE" HEAD | grep -qE '^backend/(src|evals)/|^\.github/workflows/backend\.yml$'; then
             echo "agent=true" >> "$GITHUB_OUTPUT"
           else
             echo "agent=false" >> "$GITHUB_OUTPUT"
-            echo "No change under backend/src or backend/evals: eval gate skipped, no tokens spent." >> "$GITHUB_STEP_SUMMARY"
+            echo "No agent, evaluation or workflow changes: eval gate skipped, no tokens spent." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - if: steps.changed.outputs.agent == 'true'
