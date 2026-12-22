@@ -439,3 +439,37 @@ and local manual testing.
 Cloud deployment and deployed acceptance testing are separate
 
 delivery activities.
+
+
+## 8. Alternative Approaches
+
+### Case 5 – Ask First
+
+| Alternative | Evaluation |
+|---|---|
+| Prompt-only clarification | Simple, but depends entirely on model compliance |
+| Fixed keyword-based classification | Predictable, but less flexible for natural language |
+| Structured classification with middleware | Combines flexible language understanding with explicit requirement validation |
+
+The middleware approach was selected because required
+information can be validated before specialist execution.
+
+### Case 7 – Sinhala Language Layer
+
+| Alternative | Evaluation |
+|---|---|
+| Separate Sinhala specialist agents | Requires duplicated agent logic and maintenance |
+| Direct multilingual agent execution | Fewer translation calls, but may produce inconsistent specialist behaviour |
+| Shared English pipeline with translation validation | Preserves existing specialist architecture while validating translated information |
+
+The shared pipeline was selected to minimise changes to
+the existing specialist agents and prioritise information
+integrity.
+
+### Memory Storage
+
+Persistent database storage could preserve farmer information
+across server restarts. However, the existing in-memory
+mechanism was retained to reduce implementation complexity.
+
+Persistent memory remains a potential future improvement.
